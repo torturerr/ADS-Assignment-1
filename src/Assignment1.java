@@ -37,13 +37,25 @@ public class Assignment1{
         }
     }
     //1
-    public static int sumOfSquares(int n){ //O(n)
+    /**
+     * O(n)
+     * The function calls itself n times until it reaches the base case (n=1).
+     * Each call performs constant time operations (multiplication and addition),
+     * so the total time grows linearly with the input n.
+     */
+    public static int sumOfSquares(int n){
         if(n==1){
             return 1;
         }
         return(n*n)+sumOfSquares(n-1);
     }
     //2
+    /**
+     * O(n)
+     * The algorithm processes each of the n elements exactly once
+     * through recursive calls. The number of operations is proportional to
+     * the size of the array part being summed.
+     */
     public static int sumArray(int[] arr, int n){ //O(n)
         if (n<=0){
             return 0;
@@ -51,6 +63,11 @@ public class Assignment1{
         return arr[n-1]+sumArray(arr, n-1);
     }
     //3
+    /**
+     * O(n)
+     * There are n recursive steps. In each step, we calculate b^n
+     * and add it to the sum. Since there are n such additions, the complexity is linear.
+     */
     public static int sumPow(int b, int n){ //O(n)
         if (n == 0) {
             return 1;
@@ -58,6 +75,12 @@ public class Assignment1{
         return (int) Math.pow(b, n) + sumPow(b, n-1);
     }
     //4
+    /**
+     * O(n)
+     * Each of the n numbers is read once.
+     * Although no array is used, the recursion creates n stack frames
+     * to store the 'current' variable for each number before printing.
+     */
     public static void revSeq(int n, Scanner sc){ //O(n)
         if(n==0) return;
         int current=sc.nextInt();
